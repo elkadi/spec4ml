@@ -1,4 +1,4 @@
-#' Recursive averages-based spectral simulation (AvgSim)
+#' Recursive Averaging-Based Augmentation (RABA)
 #'
 #' Generate new spectra by recursively averaging distinct pairs of rows.
 #' Original spectra are used as parents but are never copied to the output.
@@ -22,9 +22,10 @@
 #' @examples
 #' set.seed(1)
 #' spectra <- matrix(1:12, nrow = 4)
-#' AvgSim(spectra, DataColNo = 0, S = 10, l = "A")
+#' raba(spectra, DataColNo = 0, S = 10, l = "A")
+#' @aliases AvgSim
 #' @export
-AvgSim <- function(DataIn, DataColNo = 4, S = 50, l = "P",
+raba <- function(DataIn, DataColNo = 4, S = 50, l = "P",
                    FolderOut = getwd(), FileNameOut = NULL) {
   whole_number <- function(x, lower) {
     is.numeric(x) && length(x) == 1L && is.finite(x) &&
@@ -84,3 +85,7 @@ AvgSim <- function(DataIn, DataColNo = 4, S = 50, l = "P",
   }
   out
 }
+
+#' @rdname raba
+#' @export
+AvgSim <- raba
