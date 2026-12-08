@@ -1,8 +1,12 @@
 \name{raba}
 \alias{raba}
+\alias{AvgSim}
 \title{Recursive Averaging-Based Augmentation (RABA)}
 \usage{
 raba(DataIn, DataColNo = 4, S = 50, l = "P",
+       FolderOut = getwd(), FileNameOut = NULL)
+
+AvgSim(DataIn, DataColNo = 4, S = 50, l = "P",
        FolderOut = getwd(), FileNameOut = NULL)
 }
 \arguments{
@@ -15,7 +19,7 @@ raba(DataIn, DataColNo = 4, S = 50, l = "P",
 }
 \value{A data frame with a label column followed by numeric spectral columns.}
 \description{Recursively average distinct pairs of rows to produce the requested number of synthetic spectra. Original rows are used as parents but never copied to the output.}
-\details{Use one class of training data at a time, after splitting data into training and validation sets. Synthetic spectra are not independent observations. Numerical duplicates can occur, including matches to original spectra. Use \code{set.seed()} for reproducibility. Each unordered pair of parent row indices is used at most once. The final round samples pair indices before computing means. Adapted from the original AvgSimClean.R.}
+\details{Use one class of training data at a time, after splitting data into training and validation sets. Synthetic spectra are not independent observations. Numerical duplicates can occur, including matches to original spectra. Use \code{set.seed()} for reproducibility. Each unordered pair of parent row indices is used at most once. The final round samples pair indices before computing means. Adapted from the original AvgSimClean.R. The historical function name \code{AvgSim()} is retained as a compatibility alias.}
 \examples{
 set.seed(1)
 spectra <- matrix(1:12, nrow = 4)

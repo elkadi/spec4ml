@@ -23,6 +23,7 @@
 #' set.seed(1)
 #' spectra <- matrix(1:12, nrow = 4)
 #' raba(spectra, DataColNo = 0, S = 10, l = "A")
+#' @aliases AvgSim
 #' @export
 raba <- function(DataIn, DataColNo = 4, S = 50, l = "P",
                    FolderOut = getwd(), FileNameOut = NULL) {
@@ -84,3 +85,7 @@ raba <- function(DataIn, DataColNo = 4, S = 50, l = "P",
   }
   out
 }
+
+#' @rdname raba
+#' @export
+AvgSim <- raba

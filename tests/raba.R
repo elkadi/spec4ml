@@ -37,3 +37,5 @@ set.seed(12)
 v <- matrix(2^(0:9), ncol = 1)
 q <- raba(v, 0, 3)
 stopifnot(nrow(q) == 3, all(q[[2]] %in% colMeans(utils::combn(v[, 1], 2))))
+
+stopifnot(identical(AvgSim, raba))
