@@ -1,8 +1,8 @@
-\name{AvgSim}
-\alias{AvgSim}
-\title{Recursive averages-based spectral simulation (AvgSim)}
+\name{raba}
+\alias{raba}
+\title{Recursive Averaging-Based Augmentation (RABA)}
 \usage{
-AvgSim(DataIn, DataColNo = 4, S = 50, l = "P",
+raba(DataIn, DataColNo = 4, S = 50, l = "P",
        FolderOut = getwd(), FileNameOut = NULL)
 }
 \arguments{
@@ -19,5 +19,5 @@ AvgSim(DataIn, DataColNo = 4, S = 50, l = "P",
 \examples{
 set.seed(1)
 spectra <- matrix(1:12, nrow = 4)
-AvgSim(spectra, DataColNo = 0, S = 10, l = "A")
+raba(spectra, DataColNo = 0, S = 10, l = "A")
 }
