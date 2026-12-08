@@ -1,0 +1,30 @@
+if (file.exists("R/AvgSim.R")) {
+  source("R/AvgSim.R")
+} else {
+  library(spec4ml)
+}
+x <- data.frame(id = c("a", "b"), w1 = c(0, 4), w2 = c(2, 6))
+set.seed(42)
+y <- AvgSim(x, DataColNo = 1, S = 3, l = "A")
+stopifnot(nrow(y) == 3L, identical(names(y), c("label", "w1", "w2")),
+          all(y$label == "A"), identical(sort(y$w1), c(0, 2, 4)),
+          identical(sort(y$w2), c(2, 4, 6)))
+set.seed(42)
+a <- AvgSim(x, 1, 100, "A")
+set.seed(42)
+b <- AvgSim(x, 1, 100, "A")
+stopifnot(identical(a, b), nrow(a) == 100L,
+          all(a$w1 >= 0 & a$w1 <= 4), all(a$w2 - a$w1 == 2),
+          any(a$w1 %% 2 != 0))
+stopifnot(nrow(AvgSim(x, 1, 1)) == 1L,
+          nrow(AvgSim(x[1, , drop = FALSE], 1, 1)) == 1L,
+          nrow(AvgSim(matrix(c(1, 3), ncol = 1), 0, 5)) == 5L)
+fails <- function(expr) inherits(try(expr, silent = TRUE), "try-error")
+stopifnot(fails(AvgSim(x[1, , drop = FALSE], 1, 3)),
+          fails(AvgSim(x, 1, 0)), fails(AvgSim(x, 1, 1.5)),
+          fails(AvgSim(x, 3, 5)), fails(AvgSim(x, 0, 5)),
+          fails(AvgSim(data.frame(v = c(1, NA)), 0, 5)))
+f <- tempfile(fileext = ".csv")
+z <- AvgSim(x, 1, 5, "A", dirname(f), basename(f))
+stopifnot(file.exists(f), isTRUE(all.equal(z, read.csv(f))))
+unlink(f)

@@ -3,6 +3,7 @@
 export(Add_FolderName_to_Files)
 export(Add_NestedFolderNames_to_Files)
 export(Add_NestedFolderNames_to_Files2)
+export(AvgSim)
 export(Import_and_Merge_Spectra)
 export(Merge_subfiles)
 export(PLSCV)
